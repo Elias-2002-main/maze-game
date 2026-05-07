@@ -24,7 +24,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
-// 1 = Wall, 0 = Path, 2 = Goal
+
 const mazeSize = 100
 const getCenteredPathIndex = (size) => {
   const center = Math.floor(size / 2)
@@ -140,7 +140,7 @@ const updateViewportSize = () => {
   }
 }
 
-// Movement Logic
+
 const heldDirections = new Set()
 let moveTimer = null
 let torchTimer = null
@@ -156,7 +156,7 @@ const movePlayer = (dx, dy) => {
   const newX = playerPos.value.x + dx
   const newY = playerPos.value.y + dy
 
-  // Collision detection: Check if the target cell is not a wall (1)
+
   if (maze.value[newY][newX] !== 1) {
     playerPos.value.x = newX
     playerPos.value.y = newY
